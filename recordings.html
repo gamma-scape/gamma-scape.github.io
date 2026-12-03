@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Task recordings — γ-Scape</title>
+  <link rel="stylesheet" href="ui/paper-gallery/styles.css"><link rel="stylesheet" href="recordings.css">
+  <script defer src="ui/paper-gallery/film-timings.js?cut=action-walk-1"></script>
+  <script defer src="recordings.js?cut=action-walk-1"></script><script defer src="full-recordings.js?cut=action-walk-1"></script><script defer src="recordings-player.js?cut=action-walk-1"></script>
+</head>
+<body>
+  <header class="recording-header container"><a class="wordmark" href="index.html">γ-Scape</a><a href="index.html#tasks">Back to the project</a></header>
+  <main class="container recording-main">
+    <p class="eyebrow">Recorded interaction</p>
+    <h1>Complete task recordings</h1>
+    <p class="recording-intro">Follow each run from the robot’s approach to the final placement or fixture state. Select a task to watch it in full or jump to a recorded step.</p>
+    <nav class="complete-runs" aria-label="Complete task recordings">
+      <a href="index.html?task=storage#task-clip"><img src="assets/images/task-runs/drawer-to-microwave.jpg" alt=""><strong>From drawer to microwave</strong><small>Chingmu · 5:28</small></a>
+      <a href="index.html?task=collection#task-clip"><img src="assets/images/task-runs/mug-and-book.jpg" alt=""><strong>Deliver the mug and the book</strong><small>VLNVerse · 5:45</small></a>
+      <a href="index.html?task=packing#task-clip"><img src="assets/images/task-runs/locker-packing.jpg" alt=""><strong>Pack the living-room locker</strong><small>VLNVerse · 6:58</small></a>
+      <a href="index.html?task=clear#task-clip"><img src="assets/images/task-runs/clear-and-place.jpg" alt=""><strong>Clear space for a mug</strong><small>Chingmu · 4:57</small></a>
+      <a href="index.html?task=cabinet#task-clip"><img src="assets/images/task-runs/clear-the-cabinet.jpg" alt=""><strong>Clear the cabinet door</strong><small>InteriorGS · 2:08</small></a>
+      <a href="index.html#embodiment-film"><img src="assets/images/task-runs/g1-two-desks.jpg" alt=""><strong>G1: deliver a bottle to the next desk</strong><small>InteriorGS · 1:12</small></a>
+    </nav>
+    <details class="camera-archive" id="camera-archive"><summary>Individual camera excerpts</summary>
+    <section class="recording-player" aria-labelledby="clip-title">
+      <div class="recording-player-heading"><div><span id="clip-source" class="eyebrow"></span><h2 id="clip-title"></h2></div><span id="clip-outcome" class="recording-outcome"></span></div>
+      <div id="view-options" class="recording-views" role="group" aria-label="Camera view"></div>
+      <video id="clip-video" controls controlslist="noplaybackrate" playsinline preload="none"></video>
+      <p id="clip-context" class="recording-caption"></p>
+      <p id="clip-render-note" class="recording-caption"></p>
+      <p id="clip-warning" class="recording-warning" hidden></p>
+      <div class="recording-meta"><span id="clip-control"></span><a id="clip-download" download>Download this view</a></div>
+      <div id="full-episode-links" class="recording-meta" hidden></div>
+      <div id="full-replay-links" class="recording-meta" hidden></div>
+    </section>
+    <div class="recording-filter"><label for="recording-source">Scene source</label><select id="recording-source"><option value="">All sources</option><option>VLNVerse</option><option>Chingmu</option><option>InteriorGS</option></select><span id="recording-count" aria-live="polite"></span></div>
+    <div id="recording-cards" class="recording-cards"></div>
+    </details>
+  </main>
+</body>
+</html>

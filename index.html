@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="γ-Scape evaluates complete embodied agent systems on common mobile manipulation tasks. Agents choose their own tools and programs; the benchmark measures what they achieve.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#171e36">
+  <title>γ-Scape — An Agent-Centric World</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui/paper-gallery/styles.css?layout=action-walk-1">
+  <style>
+    /* Keep preview thumbnails bounded even if a webview reuses an old stylesheet. */
+    #worlds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    #worlds figure { min-width: 0; margin: 0; }
+    #worlds .world-frame { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1.8; max-height: 132px; overflow: hidden; box-sizing: border-box; }
+    #worlds .world-frame > img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 132px; object-fit: contain; }
+    #worlds .cutaways > img { flex: 0 1 auto; width: min(50%, 144px); min-width: 0; height: auto; max-height: 104px; }
+    @media (max-width: 800px) { #worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { #worlds { gap: 14px 10px; } }
+  </style>
+  <script defer src="ui/paper-gallery/film-timings.js?cut=action-walk-1"></script>
+  <script defer src="ui/paper-gallery/content.js?layout=action-walk-1"></script>
+  <script defer src="ui/paper-gallery/app.js?layout=action-walk-1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero" id="top" aria-labelledby="project-title">
+    <div class="hero-content">
+      <h1 id="project-title">γ-Scape</h1>
+      <p class="hero-tagline">An Agent-Centric World for Mobile Embodied Intelligence</p>
+      <p id="paper-authors" class="hero-authors" aria-label="Authors">
+        <span>Xiaotao Zhang<sup>1,2,‡</sup></span> <span>Lin Qian<sup>1,4,‡</sup></span>
+        <span>Hao Zhang<sup>3,‡</sup></span> <span>Xuanrui Cui<sup>1,2,‡</sup></span>
+        <span>Yuehao Huang<sup>1</sup></span> <span>Yunzi Wu<sup>1</sup></span>
+        <span>Yucheng Deng<sup>1</sup></span> <span>Jiankun Dong<sup>1</sup></span>
+        <span>Hujun Yin<sup>4</sup></span> <span>Xinhai Li<sup>1,†</sup></span>
+        <span>Chenjia Bai<sup>1,5,*</sup></span> <span>Xuelong Li<sup>1,*</sup></span>
+      </p>
+      <p id="paper-affiliations" class="hero-affiliations" aria-label="Affiliations">
+        <span><sup>1</sup> Institute of Artificial Intelligence (TeleAI), China Telecom</span>
+        <span><sup>2</sup> Shanghai Jiao Tong University</span> <span><sup>3</sup> Carnegie Mellon University</span>
+        <span><sup>4</sup> The University of Manchester</span> <span><sup>5</sup> Gamma Robotics</span>
+      </p>
+      <p class="hero-credits" id="paper-credits"><span>‡ Equal contribution</span> <span>† Project lead</span> <span>* Corresponding authors</span></p>
+      <div class="hero-institutions" aria-label="Project organizations">
+        <div class="teleai-mark"><img src="assets/images/teleai.png" alt="" width="54" height="54"><span><strong>TeleAI</strong><small>China Telecom</small></span></div>
+        <img class="gamma-mark" src="assets/images/gamma_robotics_transparent.png" alt="Gamma Robotics" width="166" height="62">
+      </div>
+      <div class="hero-actions" id="hero-resource-links" role="group" aria-label="Project resources"><noscript><a class="hero-resource" href="https://arxiv.org/abs/2611.27306"><span><strong>Paper</strong><small>Read on arXiv</small></span></a><div>Code and Task Dataset · Coming soon</div></noscript></div>
+    </div>
+  </header>
+  <div class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="GammaScape home"><span>γ-Scape</span><small>WORLD · AGENT</small></a>
+      <nav aria-label="Main navigation"><a href="#overview">Platform</a><a href="#tasks">Tasks</a><a href="#benchmark">Results</a><a href="#experience">Experience</a></nav>
+    </div>
+  </div>
+  <main id="main">
+    <section class="container section chapter" id="overview" aria-labelledby="overview-heading">
+      <div class="chapter-heading reading-column" data-prose><h2 id="overview-heading">Platform</h2>
+        <p class="story-lead" id="platform-lead">How do you compare an embodied agent that writes its own programs with one that chooses its next move from a fixed set of actions? In γ-Scape, both get the same physical task, and each keeps its own way of solving it. We are interested in the whole agent: what it sees, how it organizes the work, which tools or skills it can call, and what it does when an action leaves the robot somewhere it did not expect.</p>
+        <p id="platform-context">Agents interact through the observations and tools provided by their own integration. A system may generate programs that sequence and branch over motion calls, invoke a learned skill for part of a task, or act through a more restricted action interface. These choices connect to a common runtime at the robot-action boundary. Researchers can therefore study an agent in the form in which it was designed, including the benefits and limitations of the capabilities it can actually call.</p>
+      </div>
+      <div class="world-strip" id="worlds">
+        <figure><div class="world-frame cutaways"><img src="assets/images/home-0094.png" width="140" height="100" alt="Cutaway of a furnished home" loading="lazy"><img src="assets/images/home-0261.png" width="140" height="100" alt="A second navigable home layout" loading="lazy"></div><figcaption><strong>370</strong> indoor scenes</figcaption></figure>
+        <figure><div class="world-frame"><img src="assets/images/objects-catalog.png" width="220" height="96" alt="A collection of household objects" loading="lazy"></div><figcaption><strong>11,073</strong> interactive object assets</figcaption></figure>
+        <figure><div class="world-frame robot-lineup"><img src="assets/images/robot-embodiments.png" width="240" height="126" alt="R1 Pro, G1, and Go2 robot models" loading="lazy"></div><figcaption>R1 Pro, G1 and Go2 · <a href="#embodiment-film">G1 full task</a></figcaption></figure>
+        <figure><div class="world-frame shared-space"><img src="assets/images/native-human-handover.png" width="192" height="132" alt="Simulated robot and person during a handover illustration" loading="lazy"></div><figcaption>Shared human–robot spaces</figcaption></figure>
+      </div>
+      <div class="reading-column after-media" data-prose>
+        <p id="platform-continuity">Navigation and manipulation share one physical world throughout a task. Executed actions change robot, object and fixture states, and subsequent calls continue from the states actually reached. A drawer stays where the agent left it; a hand that is carrying an object is still occupied when the robot reaches its destination. The runtime retains execution status alongside observations and measured outcomes, giving researchers a way to compare what an agent requested with what physically occurred. The resulting record can reveal how a local decision affected later execution, even when its consequences only became apparent elsewhere in the task.</p>
+      </div>
+      <div class="platform-screening">
+        <div class="reading-column" data-prose>
+          <p id="platform-embodiment">Scenes and embodiments give these decisions their physical context. A robot’s views, reachable workspace and control interface affect which solutions it can carry out. The platform supports different embodiments through observation and action adapters; the main benchmark reported here holds the embodiment fixed.</p>
+        </div>
+        <figure class="film-example" id="embodiment-film">
+          <video class="inline-film" id="g1-full-film" width="1280" height="720" muted playsinline controls controlslist="noplaybackrate" preload="none" aria-label="G1 carries a water bottle from one study desk to another, sets it upright and releases it" poster="assets/images/task-runs/g1-two-desks.jpg" src="assets/video/task-runs/g1-two-desks.mp4?cut=action-walk-1"><a href="assets/video/task-runs/g1-two-desks.mp4?cut=action-walk-1">Play the full desk-to-desk delivery</a></video>
+          <figcaption><strong>G1: deliver a water bottle to the next desk</strong><span class="film-meta">InteriorGS · Full task · 1:12 <a href="assets/video/task-runs/g1-two-desks.mp4?cut=action-walk-1" download>Download MP4</a></span><span class="g1-chapters"><button type="button" class="film-jump" data-film="g1-full-film" data-jump="10.34" hidden>Pick up</button><button type="button" class="film-jump" data-film="g1-full-film" data-jump="24.44" hidden>Carry across</button><button type="button" class="film-jump" data-film="g1-full-film" data-jump="53.02" hidden>Set down</button><button type="button" class="film-jump" data-film="g1-full-film" data-jump="61.02" hidden>Release</button><button type="button" class="film-jump" data-film="g1-full-film" data-jump="64.56" hidden>Step away</button></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" id="tasks" aria-labelledby="tasks-heading">
+      <div class="task-heading reading-column"><h2 id="tasks-heading">Tasks</h2><a class="recordings-link" href="recordings.html">Watch task recordings</a></div>
+      <div class="reading-column before-media" data-prose>
+        <p id="tasks-families">To compare different agents, we need a task definition that accommodates their different ways of acting. <strong>BenchForge</strong> starts from author-defined, parameterized task families. These describe the roles that objects and workspaces must fill, the dependencies between interactions, and the final and process conditions the task requires. A family provides a structured objective before committing to a particular scene or arrangement. This lets us vary the physical circumstances while keeping track of what the agent is being asked to accomplish.</p>
+      </div>
+      <div class="task-explorer">
+        <div class="task-menu" role="tablist" aria-label="Task examples" id="task-tabs"></div>
+        <div class="task-detail" id="task-panel" role="tabpanel" aria-live="polite">
+          <div class="task-visual">
+            <div class="media-switch" id="task-media-switch" role="group" aria-label="Task media" hidden>
+              <button type="button" id="task-mode-film" aria-pressed="true" aria-controls="task-clip">Video</button>
+              <button type="button" id="task-mode-stills" aria-pressed="false" aria-controls="task-stills">Stills</button>
+            </div>
+            <figure class="film-example task-clip" id="task-clip" data-shape="wide">
+              <video class="inline-film" id="task-film" muted playsinline controls controlslist="noplaybackrate" preload="none" width="1152" height="576" aria-labelledby="task-film-title" poster="assets/images/task-runs/drawer-to-microwave.jpg" src="assets/video/task-runs/drawer-to-microwave.mp4?cut=action-walk-1"><a id="task-film-file" href="assets/video/task-runs/drawer-to-microwave.mp4?cut=action-walk-1">Play the task video</a></video>
+              <figcaption><strong id="task-film-title">From drawer to microwave</strong><span class="film-meta"><span id="task-film-meta">Full task · 5:28 · Body and action views</span> <a id="task-download" href="assets/video/task-runs/drawer-to-microwave.mp4?cut=action-walk-1" download>Download MP4</a></span></figcaption>
+            </figure>
+            <div class="task-media" id="task-stills" hidden><button class="image-expand" id="task-image-open" aria-label="Enlarge task image"><img id="task-image" alt="R1 Pro reaching into an open microwave" src="assets/images/3dgs-operation-4.png" loading="lazy"></button><div class="image-choices" id="image-choices" role="group" aria-label="Task views"></div></div>
+          </div>
+          <div class="task-copy">
+            <p class="eyebrow" id="task-family">Storage &amp; access</p><h3 id="task-title">From drawer to microwave</h3>
+            <dl class="task-facts">
+              <dt>Goal</dt><dd class="task-goal" id="task-goal">Retrieve a bottle from a drawer and place it inside a microwave.</dd>
+              <dt id="sequence-label">Recorded sequence</dt><dd><ol class="task-stages" id="task-stages" aria-labelledby="sequence-label"><li>Open the microwave</li><li>Open the drawer</li><li>Extract the bottle</li><li>Place the bottle in the microwave</li></ol></dd>
+            </dl>
+            <p class="task-meta" id="task-meta">Chingmu · R1 Pro · Task illustration</p>
+          </div>
+        </div>
+      </div>
+      <div class="reading-column after-media" data-prose>
+        <p id="tasks-construction">BenchForge binds these roles to suitable scene-native or inserted objects and identifies the interaction locations. The robot needs a route between the sites, room to approach each one, and a surface or compartment that can accommodate the objects assigned to it. BenchForge checks these constraints and tests selected interactions in simulation. The diagnosis determines what changes: an unreachable handle can call for a different stance; an object that does not fit can call for a different compartment. The physical setup changes, but the requested task stays the same.</p>
+        <p id="tasks-evaluator">The accepted configuration supplies the initial world, instruction, reference program and evaluator. They refer to the same entities, regions and task requirements. The evaluator checks the measured effects of execution, including final outcomes and any conditions required during particular parts of the task. This matters for objectives whose correctness cannot be read from the final scene alone: a run may need to preserve a condition while another operation takes place, or establish a prerequisite before proceeding. Those obligations belong to the task specification and apply where the task requires them.</p>
+        <p id="tasks-solutions">The reference program supports task construction and assisted collection. It also gives a concrete example of how the objective can be pursued, while leaving the evaluated agent free to devise its own solution. Different intermediate arrangements or orders of independent operations can remain valid when they satisfy the same task conditions. On each task card, the Goal names the outcome. The steps and recording show one way of reaching it; they are not a script the evaluator expects the agent to reproduce.</p>
+        <p id="tasks-suite">For the benchmark, we freeze 220 instances across 22 task families drawn from the platform’s broader scene and asset resources. Each instance fixes the starting state and scoring conditions. Researchers can revisit the same problem after changing an agent, while the variations across instances test whether its approach extends beyond one arrangement.</p>
+      </div>
+      <details class="taxonomy"><summary>Explore all 22 task families</summary><div id="task-taxonomy" class="taxonomy-grid"></div></details>
+      <details class="taxonomy construction-detail" id="benchforge"><summary>Construction statistics and reference validation</summary>
+        <p>Of the 220 fixed tasks, 70 needed a new candidate or revised layout (31.8%). Median construction time was 4.94 minutes. The reference Oracle completed all 220 with manipulation assistance. <a href="https://arxiv.org/pdf/2611.27306v1#page=19">Construction statistics</a></p>
+      </details>
+    </section>
+
+    <section class="results-chapter" id="benchmark" aria-labelledby="results-heading"><div class="container section chapter">
+      <div class="chapter-heading reading-column" data-prose><h2 id="results-heading">Results</h2>
+        <p id="results-setup">We evaluated CaP-X, ASPIRE, OWMM-Agent and RAX on the frozen suite, each controlling a single simulated R1 Pro. The physical instances and evaluators are shared; each system retains its own reasoning, perception, memory and action interfaces. The results characterize the integrated systems, including their tools and execution budgets. All four use contact-driven manipulation, with virtual grasp bindings and fixture attachments disabled.</p>
+        <p id="results-trials">For every system–instance pair, we obtain three valid trials and select one by success first and semantic progress second. Both reported metrics come from that selected trial. Histories, memory and program revisions produced during a trial are reset before the next one. ASPIRE’s skill library and RAX’s exploration artifacts are developed outside the fixed suite and held fixed for evaluation, while each agent can still use the observations and feedback available within its current run.</p>
+      </div>
+      <div class="results-evidence">
+      <div class="result-table-wrap"><table class="result-table">
+        <caption>Fixed suite · 10 instances per family</caption>
+        <thead><tr><th scope="col">System</th><th scope="col">Complete-task success (%)</th><th scope="col">Mean semantic progress (%)</th></tr></thead>
+        <tbody id="result-rows">
+          <tr><th scope="row">CaP-X</th><td>10.0</td><td>23.2</td></tr>
+          <tr><th scope="row">ASPIRE</th><td>15.5</td><td>34.5</td></tr>
+          <tr><th scope="row">OWMM-Agent</th><td>4.1</td><td>12.2</td></tr>
+          <tr><th scope="row">RAX</th><td><strong>21.8</strong></td><td><strong>39.1</strong></td></tr>
+        </tbody>
+      </table></div>
+        <div class="result-reading" data-prose>
+          <p id="results-breadth">RAX completed at least one instance in <strong>21 of the 22 task families</strong>, but only <strong>48 of the 220 instances overall</strong> (21.8%), the highest completion rate among the four systems. A family counts as covered whether the agent finishes one of its ten instances or all ten. The second number gives those instances their full weight: success in one arrangement does not tell us whether the agent can handle the other nine. That gap is visible even when each agent gets three attempts.</p>
+
+        </div>
+      </div>
+      <div class="reading-column after-media" data-prose>
+        <p id="results-meaning">Success and semantic progress provide complementary views of this behavior. Success requires the final state and execution history to satisfy all of the task’s specified conditions. Semantic progress accumulates credit for intermediate achievements and retains it if later actions reverse an earlier result. It can therefore show substantial work in an unsuccessful run. Valid alternative solutions may also cover different intermediate endpoints, so complete-task success remains the primary outcome. We retain execution traces so researchers can examine these results in the context of what the agent actually did.</p>
+      </div>
+      <p class="protocol-note reading-column"><a href="https://arxiv.org/pdf/2611.27306v1#page=7">Suite coverage: 60 scenes and 652 distinct object assets (including distractors)</a> · <a href="https://arxiv.org/pdf/2611.27306v1#page=8">Results by family (Table&nbsp;2)</a></p>
+    </div></section>
+
+    <section class="section container chapter" id="experience" aria-labelledby="experience-heading">
+      <div class="chapter-heading reading-column" data-prose><h2 id="experience-heading">Experience</h2>
+        <p id="experience-context">The task definition remains useful after an evaluation run ends. It gives researchers a stable objective against which to inspect a program change, collect interaction experience or test a newly integrated skill. Keeping the surrounding task intact matters because an interaction can leave conditions that affect later execution. γ-Scape retains that context alongside the commands, observations and measured outcomes, allowing a proposed change to be examined within the task it is intended to help complete.</p>
+        <p id="experience-collection">Our dedicated contact-collection study used Codex in a separate configuration from the four-system benchmark. The collector received privileged physical context and feedback, including geometry and contact measurements, while native planning handled routine travel.</p>
+      </div>
+      <div class="experience-strip">
+        <figure><img src="assets/images/figure3_clear_shallow.png" alt="R1 Pro's gripper holds the board near its fingertips" loading="lazy"><figcaption><strong>A shallow grasp</strong> The board lifts briefly, then slips as the robot prepares to carry it. <a href="assets/video/full/chingmu-slip/third-person.mp4?cut=action-walk-1">Watch the full failed trial</a></figcaption></figure>
+        <figure class="experience-motion" id="grasp-film">
+          <video class="inline-film" id="experience-film" width="1152" height="576" muted playsinline controls controlslist="noplaybackrate" preload="none" aria-label="Complete revised trial: clear the workspace and place the mug" poster="assets/images/task-runs/clear-and-place.jpg" src="assets/video/task-runs/clear-and-place.mp4?cut=action-walk-1"><a href="assets/video/task-runs/clear-and-place.mp4?cut=action-walk-1">Play the full revised trial</a></video>
+          <figcaption><strong>A different approach</strong> In the new trial, the gripper realigns with the board and seats its edge deeper between the pads.<span class="film-meta">Full revised trial · 4:57 <button type="button" class="film-jump" data-jump="135.966667" data-film="experience-film" hidden>Jump to the regrasp</button></span></figcaption>
+        </figure>
+        <figure><img src="assets/images/figure3_clear_complete.png" alt="R1 Pro by the work surface at the end of the revised task" loading="lazy"><figcaption><strong>The same goal, reached</strong> The new grip holds through a roughly 42&nbsp;mm lift and transport. The board and mug end up in their target regions. <a href="?task=clear#task-clip">Watch the full task</a></figcaption></figure>
+      </div>
+      <div class="reading-column after-media" data-prose>
+        <p id="experience-contact-control">Codex controlled the contact operations and retained control through their physical completion, including release and withdrawal where required. The surrounding task then resumed from the measured state. This workflow produced records of sustained interaction within a complete task, with manipulation assistance disabled during agent-controlled contact.</p>
+        <p id="experience-revision">The recorded revision shows how this experience can inform a new attempt. A board stayed in the gripper through a short lift, then slipped as the robot prepared to carry it. After resetting the task, an operator supplied the failed trial’s record to a new Codex trial. Codex used a fresh measurement of the board’s angle to write and execute a revised grasp routine. The robot went on to place both the board and the mug in their target regions, passing the original evaluator. The record connects a specific failure, an executed program change and a measured outcome, giving researchers a concrete revision to inspect and test further.</p>
+        <p id="experience-reuse">These records support two different forms of development. Ordered tool calls, arguments and returned feedback provide material for analyzing and revising programs. Observations paired with the actions that follow them provide material for subsequent skill training. Recordings identify both the source of control and whether assistance was used, including in assisted execution and human teleoperation. Whole-run outcomes remain separate from the outcomes assigned to selected segments. Researchers can therefore select focused interaction experience while retaining the outcome and provenance of the task it came from.</p>
+        <p id="experience-conclusion">A revised program can go back into the simulator, as the board-grasp routine did. A learned skill can also be plugged into an agent and tested through the same interfaces. The starting state and task goals stay fixed, so researchers can compare what the agent accomplished before and after the change.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="project-footer" id="resources" aria-label="Project resources">
+    <div class="container chapter footer-inner">
+      <a class="wordmark footer-brand" href="#top" aria-label="γ-Scape, back to top">γ-Scape</a>
+      <div class="footer-meta">
+        <nav class="footer-links" aria-label="Project links">
+          <span id="footer-releases"><a href="https://arxiv.org/abs/2611.27306" target="_blank" rel="noopener noreferrer">Paper on arXiv</a></span>
+          <a href="#paper-authors">Authors &amp; affiliations</a>
+        </nav>
+        <p class="footer-status" id="footer-upcoming">Coming soon: code, task dataset and documentation.</p>
+      </div>
+    </div>
+    <template id="resource-links"><a target="_blank" rel="noopener noreferrer"></a></template>
+  </footer>
+  <dialog id="image-dialog" class="image-dialog"><button class="close-button" data-close aria-label="Close enlarged image">×</button><img id="enlarged-image" alt=""><p id="enlarged-caption"></p></dialog>
+  <noscript><div class="no-script">Enable JavaScript to switch task examples.</div></noscript>
+</body>
+</html>
