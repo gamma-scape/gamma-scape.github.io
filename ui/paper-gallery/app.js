@@ -263,8 +263,13 @@
     link.textContent = r.key === 'paper' ? 'Paper on arXiv' : r.label;
     return link;
   }));
-  const pending = data.resources.filter(r => !r.url).map(r => r.label.toLowerCase());
+  const pending = data.resources.filter(r => !r.url);
   const note = byId('footer-upcoming');
   note.hidden = pending.length === 0;
-  note.textContent = pending.length ? 'Coming soon: ' + new Intl.ListFormat('en-GB').format(pending) + '.' : '';
+  const names = pending.filter(r => ['code', 'data'].includes(r.key))
+    .map(r => r.key === 'code' ? 'simulator code' : 'task dataset');
+  const notices = [];
+  if (names.length) notices.push('We will open-source the ' + new Intl.ListFormat('en-GB').format(names) + '.');
+  if (pending.some(r => r.key === 'docs')) notices.push('Documentation is coming soon.');
+  note.textContent = notices.join(' ');
 })();
